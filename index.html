@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Romantic Surprise 💖</title>
+
+<style>
+body { margin:0; font-family:Arial, sans-serif; text-align:center; overflow:hidden; }
+.page { display:none; height:100vh; width:100%; padding:20px; box-sizing:border-box; justify-content:center; align-items:center; flex-direction:column; }
+#page1 { display:flex; background:pink; }
+#page2 { background:linear-gradient(to right, #ff9a9e, #fad0c4); color:white; }
+#page3 { background:linear-gradient(to right, #ff758c, #ff7eb3); color:white; }
+.text { font-size:18px; line-height:1.6; max-width:90%; margin-bottom:20px; }
+button { padding:12px 20px; font-size:16px; border:none; border-radius:25px; background:#ff4d6d; color:white; margin-top:20px; }
+.heart { position:fixed; bottom:-10px; font-size:20px; animation:floatUp 5s linear infinite; }
+@keyframes floatUp { to { transform:translateY(-100vh); opacity:0; } }
+.confetti { position:fixed; width:8px; height:8px; top:-10px; animation:fall linear infinite; }
+@keyframes fall { to { transform:translateY(100vh) rotate(360deg); } }
+#popup { 
+    display:none; 
+    position:fixed; 
+    bottom:20px; 
+    left:50%; 
+    transform:translateX(-50%); 
+    background:white; 
+    color:#ff4d6d; 
+    padding:12px 25px; 
+    border-radius:20px; 
+    box-shadow:0 0 20px rgba(0,0,0,0.2); 
+    z-index:10; 
+    font-size:16px; 
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page">
+    <h1>💗 Tap to Open 💗</h1>
+    <button onclick="nextPage(2)">Open My Heart 💖</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+    <div class="text" id="typing"></div>
+    <button onclick="nextPage(3)">Click for More 💌</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+    <div class="text">
+        <p>💞 A Promise 💞</p>
+        <p>I promise to stand by you, Sani, through every moment of life.</p>
+        <p>To love you endlessly, to care for you deeply,</p>
+        <p>and to never let your smile fade. ❤️</p>
+        <p>Maybe we are too young to say forever, but if you choose to spend your whole life with me, I swear I'll give you all my love and loyalty.</p>
+        <p>— Yours always, Ujwal 💖</p>
+    </div>
+    <h2>🌹 Forever & Always 🌹</h2>
+</div>
+
+<!-- Popup at bottom -->
+<div id="popup">💖 You make me believe in love 💖</div>
+
+<script>
+function nextPage(page) {
+    document.querySelectorAll('.page').forEach(p=>p.style.display='none');
+    document.getElementById('page'+page).style.display='flex';
+    if(page===2){ typeText(); startHearts(); }
+    if(page===3){ startConfetti(); setTimeout(()=>document.getElementById("popup").style.display="block",2000); }
+}
+
+/* Typing Effect */
+const message = [
+"❤️ I love you more than I love myself",
+"🌹 You make my world brighter every single day",
+"💫 Your smile is my favorite place to stay",
+"🥰 My heart is forever yours",
+"💖 Forever yours, come what may"
+];
+
+function typeText(){ 
+    let i=0; 
+    let box=document.getElementById("typing"); 
+    box.innerHTML=""; 
+    function showLine(){ 
+        if(i<message.length){ 
+            let p=document.createElement("p"); 
+            p.textContent=message[i]; 
+            box.appendChild(p); 
+            i++; 
+            setTimeout(showLine,800); 
+        } 
+    } 
+    showLine(); 
+}
+
+/* Floating Hearts */
+function startHearts(){ 
+    setInterval(()=>{ 
+        let heart=document.createElement("div"); 
+        heart.classList.add("heart"); 
+        heart.innerHTML="💖"; 
+        heart.style.left=Math.random()*100+"vw"; 
+        heart.style.fontSize=(15+Math.random()*20)+"px"; 
+        document.body.appendChild(heart); 
+        setTimeout(()=>heart.remove(),5000); 
+    },300); 
+}
+
+/* Confetti */
+function startConfetti(){ 
+    for(let i=0;i<80;i++){ 
+        let c=document.createElement("div"); 
+        c.classList.add("confetti"); 
+        c.style.left=Math.random()*100+"vw"; 
+        c.style.animationDuration=(2+Math.random()*3)+"s"; 
+        c.style.backgroundColor=randomColor(); 
+        document.body.appendChild(c); 
+        setTimeout(()=>c.remove(),5000); 
+    } 
+}
+
+function randomColor(){ 
+    const colors=["#ff4d6d","#ffcc00","#66ffcc","#66a3ff","#ff66ff"]; 
+    return colors[Math.floor(Math.random()*colors.length)]; 
+}
+</script>
+
+</body>
+</html>
